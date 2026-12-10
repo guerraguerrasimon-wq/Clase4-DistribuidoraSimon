@@ -1,0 +1,157 @@
+﻿{
+  "info": {
+    "name": "Clase4 ADSO - Chocolates API",
+    "_postman_id": "c0c0a1e0-0000-4f00-9000-chocolates01",
+    "description": "Colección complementaria para el CRUD de Chocolates (Taller Laravel). Usa las mismas variables que la colección principal. No incluye tokens reales.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "chocolate_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1 - Listar chocolates",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates?per_page=10", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"], "query": [{"key":"per_page","value":"10"}] },
+        "description": "Lista chocolates (paginado). Requiere token."
+      }
+    },
+    {
+      "name": "2 - Consultar chocolate por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates/{{chocolate_id}}", "host": ["{{base_url}}"], "path": ["api","v1","chocolates","{{chocolate_id}}"] },
+        "description": "Consulta un chocolate por ID. Requiere token."
+      }
+    },
+    {
+      "name": "3 - Crear chocolate",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Chocolate artesanal\",\n  \"descripcion\": \"Chocolate de prueba\",\n  \"tipo\": \"negro\",\n  \"precio\": 15000,\n  \"porcentaje_cacao\": 75,\n  \"cantidad_disponible\": 20,\n  \"imagen\": null,\n  \"disponible\": true\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/chocolates", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"] },
+        "description": "Crea un chocolate (201). Requiere token. Campo imagen: null o ruta futura (ej. 'chocolates/mi-foto.jpg'). No usar [FaltaImagen] como ruta real."
+      }
+    },
+    {
+      "name": "4 - Actualizar chocolate",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Chocolate artesanal actualizado\",\n  \"precio\": 16000,\n  \"disponible\": true\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/chocolates/{{chocolate_id}}", "host": ["{{base_url}}"], "path": ["api","v1","chocolates","{{chocolate_id}}"] },
+        "description": "Actualiza un chocolate (200). Requiere token."
+      }
+    },
+    {
+      "name": "5 - Eliminar chocolate",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates/{{chocolate_id}}", "host": ["{{base_url}}"], "path": ["api","v1","chocolates","{{chocolate_id}}"] },
+        "description": "Elimina un chocolate (200). Requiere token. Usar un ID de prueba."
+      }
+    },
+    {
+      "name": "6 - Crear chocolate (INVALIDO - espera 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"\",\n  \"tipo\": \"verde\",\n  \"precio\": -1,\n  \"porcentaje_cacao\": 200,\n  \"cantidad_disponible\": -5,\n  \"disponible\": \"nope\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/chocolates", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"] },
+        "description": "Petición inválida para comprobar respuesta 422."
+      }
+    },
+    {
+      "name": "7 - Filtro por tipo (negro)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates?tipo=negro", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"], "query": [{"key":"tipo","value":"negro"}] }
+      }
+    },
+    {
+      "name": "8 - Filtro por tipo (blanco)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates?tipo=blanco", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"], "query": [{"key":"tipo","value":"blanco"}] }
+      }
+    },
+    {
+      "name": "9 - Filtro buscar por nombre",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates?buscar=chocolate", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"], "query": [{"key":"buscar","value":"chocolate"}] }
+      }
+    },
+    {
+      "name": "10 - Filtro precio_max",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates?precio_max=20000", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"], "query": [{"key":"precio_max","value":"20000"}] }
+      }
+    },
+    {
+      "name": "11 - Filtro disponible",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/chocolates?disponible=1", "host": ["{{base_url}}"], "path": ["api","v1","chocolates"], "query": [{"key":"disponible","value":"1"}] }
+      }
+    }
+  ]
+}

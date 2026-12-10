@@ -1,0 +1,162 @@
+﻿{
+  "info": {
+    "name": "Clase4 ADSO - Taller Laravel API",
+    "_postman_id": "b3f7d2f0-0000-4f00-9000-clase4adso",
+    "description": "Colección preparada para el Taller Laravel (consumo API externa + API REST propia + Sanctum). No incluye tokens reales ni respuestas inventadas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" },
+    { "key": "user_id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "1 - Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password\",\n  \"device_name\": \"postman\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/login", "host": ["{{base_url}}"], "path": ["api","v1","login"] },
+        "description": "Devuelve un token Sanctum. Copia el valor de `token` a la variable de colección `token` para las siguientes peticiones."
+      }
+    },
+    {
+      "name": "2 - Listar usuarios (paginado + filtros)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/users?per_page=10&name=&email=",
+          "host": ["{{base_url}}"],
+          "path": ["api","v1","users"],
+          "query": [
+            { "key": "per_page", "value": "10" },
+            { "key": "name", "value": "" },
+            { "key": "email", "value": "" }
+          ]
+        },
+        "description": "Lista usuarios con paginación. Filtros opcionales: name, email (búsqueda parcial). Requiere token."
+      }
+    },
+    {
+      "name": "3 - Consultar usuario por ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/users/{{user_id}}", "host": ["{{base_url}}"], "path": ["api","v1","users","{{user_id}}"] },
+        "description": "Consulta un usuario individual. Requiere token."
+      }
+    },
+    {
+      "name": "4 - Crear usuario",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nuevo Usuario\",\n  \"email\": \"nuevo.usuario@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/users", "host": ["{{base_url}}"], "path": ["api","v1","users"] },
+        "description": "Crea un usuario (201). Requiere token. Ajusta el email si ya existe."
+      }
+    },
+    {
+      "name": "5 - Actualizar usuario",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nombre Actualizado\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/users/{{user_id}}", "host": ["{{base_url}}"], "path": ["api","v1","users","{{user_id}}"] },
+        "description": "Actualiza un usuario (200). Requiere token."
+      }
+    },
+    {
+      "name": "6 - Eliminar usuario",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/users/{{user_id}}", "host": ["{{base_url}}"], "path": ["api","v1","users","{{user_id}}"] },
+        "description": "Elimina un usuario (200). Requiere token. Cuidado: operación destructiva sobre el registro indicado."
+      }
+    },
+    {
+      "name": "7 - Crear usuario (INVALIDO - espera 422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"no-es-un-correo\",\n  \"password\": \"123\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/api/v1/users", "host": ["{{base_url}}"], "path": ["api","v1","users"] },
+        "description": "Petición con datos inválidos para comprobar respuesta 422 de validación."
+      }
+    },
+    {
+      "name": "Extra - Estado API",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/estado", "host": ["{{base_url}}"], "path": ["api","v1","estado"] },
+        "description": "Endpoint de salud. Devuelve ok:true y la fecha actual."
+      }
+    },
+    {
+      "name": "Extra - Me (usuario autenticado)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/me", "host": ["{{base_url}}"], "path": ["api","v1","me"] },
+        "description": "Devuelve el usuario autenticado. Requiere token."
+      }
+    },
+    {
+      "name": "Extra - Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": { "raw": "{{base_url}}/api/v1/logout", "host": ["{{base_url}}"], "path": ["api","v1","logout"] },
+        "description": "Revoca el token actual. Requiere token."
+      }
+    }
+  ]
+}
